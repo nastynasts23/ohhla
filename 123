@@ -1,0 +1,169 @@
+#EXP 1 Aim:- To Observe the effect of N on S/I ratio & Comment on voice quality
+
+import math
+
+N = int(input('Enter number of cells (N): '))
+if N <= 1:
+    print("Number of cells must be greater than 1 to calculate SIR.")
+else:
+    n = float(input('Enter path loss exponent (n): '))
+    i = N - 1
+    SIR = (math.sqrt(3 * N) ** n) / i
+    dB = 10 * math.log10(SIR)
+    print(f"SIR (linear): {SIR}")
+    print(f"SIR (dB): {dB}")
+
+
+
+#EXP 2 Aim:- Study of Capacity of a mobile system and impact off cluster size on it
+# Input: Radius
+r = float(input("Enter the radius: "))
+ac = 2.598 * r * r
+print("Area of cell (ac):", ac)
+
+# Input: Total number of channels
+Tc = int(input("Enter the total number of channels: "))
+
+# For small cluster size
+d1 = int(input("Enter number of cells (small cluster): "))
+c1 = Tc / d1
+print("Channels per cell (c1):", c1)
+
+S1 = int(input("Enter number of cells in system (small cluster): "))
+Sc1 = S1 * c1
+print("System small cell capacity (Sc1):", Sc1)
+
+# For large cluster size
+d2 = int(input("Enter number of cells (large cluster): "))
+c2 = Tc / d2
+print("Channels per cell (c2):", c2)
+
+S2 = int(input("Enter the total number of cells in system (large cluster): "))
+Sc2 = S2 * c2
+print("System capacity (Sc2):", Sc2)
+
+# Comparison
+if Sc1 > Sc2:
+    print("Capacity increases with decrease in cluster size")
+else:
+    print("Capacity decreases with increase in cluster size")
+
+
+
+EXP 3 AIM:-To observe the effect of S/I ratio in a sectoring cell site and perform worst case
+analysis for different value of N and degree of Sectorisation
+import math
+# Input path loss exponent
+n = float(input("Enter path loss exponent (n): "))
+print("\n% For Three sector")
+N = 4
+Q = math.sqrt(3 * N)
+CI = (1/(Q**-n)+(Q+0.7)**-n)
+print(f"Q = {Q:.4f}")
+print(f"CI = {CI:.4f}")
+# N = 7
+N = 7
+Q = math.sqrt(3 * N)
+
+CI = (1/(Q**-n)+(Q+0.7)**-n)
+print(f"Q = {Q:.4f}")
+print(f"CI = {CI:.4f}")
+print("As N increases S/I ratio increases")
+print("\n% For Six sector")
+N = 4
+Q = math.sqrt(3 * N)
+CI =(1/(Q+0.7)**-n)
+print(f"Q = {Q:.4f}")
+print(f"CI = {CI:.4f}")
+# N = 7
+N = 7
+Q = math.sqrt(3 * N)
+CI = (1/(Q+0.7)**-n)
+print(f"Q = {Q:.4f}")
+print(f"CI = {CI:.4f}")
+print("Sectoring increases S/I ratio increases")
+
+
+
+EXP:4 To study Log distance pathloss array
+import numpy as np
+import matplotlib.pyplot as plt
+
+pa = 50  # Power at reference distance (d0)
+pt = 100  # Transmitted power
+d0 = 100  # Reference distance
+d = np.arange(100, 2050, 50)  # Distance from 100 to 2000 in steps of 50
+pl0 = 10 * np.log10(pa)
+
+# Path loss exponents (up to 4.0 only)
+n_values = np.arange(2.0, 4.5, 0.5)
+
+plt.figure(figsize=(12, 6))
+
+# Plotting with '*' markers only
+for n in n_values:
+    pr = pl0 + 10 * n * np.log10(d / d0)
+    pt_db = 10 * np.log10(pt)
+    pr_db = pt_db - pr
+    plt.plot(d, pr_db, '*', label=f'n = {n:.1f}', markersize=5)
+
+plt.xlabel("Distance (d)")
+plt.ylabel("Path Loss (dB)")
+plt.title("Path Loss vs Distance for Different Exponents (n ≤ 4.0)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+
+
+
+
+EXP 5:To perform fast and slow fading
+# Speed of light (m/s)
+c = 3 * (10**8)
+
+# User inputs
+v = float(input("Enter the velocity (m/s): "))
+f = float(input("Enter the frequency (Hz): "))
+
+# Wavelength
+LAMBDA = c / f
+
+# Doppler frequency
+fd = v / LAMBDA
+
+# Doppler spread
+Bd = 2 * fd
+
+# Coherence time
+Tc = 0.423 / fd
+
+# Get symbol period in microseconds and convert to seconds
+Ts_micro = float(input("Enter the symbol period (in microseconds): "))
+Ts = Ts_micro * 1e-6
+
+# Get signal bandwidth in kHz and convert to Hz
+sigB_kHz = float(input("Enter the signal bandwidth (in kHz): "))
+sigB = sigB_kHz * 1e3
+
+# Decision logic
+if (Bd > sigB) and (Tc < Ts):
+    print("It is a fast fading channel")
+elif (Bd < sigB) and (Tc > Ts):
+    print("It is a slow fading channel")
+else:
+    print("It cannot be predicted")
+
+
+
+EXP 6 :To study walsh code generaƟon
+import numpy as np
+
+def walsh_code(n):
+    H = np.array([[1]])
+    while H.shape[0] < n:
+        H = np.block([[H, H], [H, -H]])
+    return H
+
+n = int(input("Enter value: "))
+print(walsh_code(n))
